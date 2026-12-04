@@ -113,3 +113,37 @@ test("css defines palette", () => {
     assert.ok(css.includes(color), `missing color ${color}`);
   }
 });
+
+test("accessible coral-text token is defined and used for small text contrast", () => {
+  const css = readFileSync(CSS, "utf8");
+  assert.match(css, /--coral-text\s*:\s*#A83535/i, "missing --coral-text token");
+  assert.match(css, /\.contact\s+\.eyebrow\s*\{[^}]*--brown-deep/, "contact eyebrow must use --brown-deep on blush");
+});
+
+test("mobile nav collapse is scoped under .js for no-JS usability", () => {
+  const css = readFileSync(CSS, "utf8");
+  assert.match(css, /\.js\s+\.nav-toggle/, ".nav-toggle should be scoped under .js");
+  assert.match(css, /\.js\s+\.nav-menu/, ".nav-menu collapse should be scoped under .js");
+});
+
+test("vertical phone captures canva-3 and story-2 use work--phone frame", () => {
+  const html = readIndex();
+  assert.match(html, /class="work work--phone"[^>]*>\s*<button[^>]*><img[^>]*src="assets\/img\/canva-3\.webp"/);
+  assert.match(html, /class="work work--phone"[^>]*>\s*<button[^>]*><img[^>]*src="assets\/img\/story-2\.webp"/);
+});
+
+test("#chiffres intro covers both Alumni Day 2026 and Enactus ESP", () => {
+  const html = readIndex();
+  const section = html.match(/<section[^>]*id="chiffres"[\s\S]*?<\/section>/);
+  assert.ok(section, "missing #chiffres section");
+  const intro = section[0].match(/<p class="section-intro">([^<]+)<\/p>/);
+  assert.ok(intro, "missing #chiffres intro");
+  assert.match(intro[1], /Alumni Day 2026/i);
+  assert.match(intro[1], /Enactus ESP/i);
+});
+
+test("lightbox hides nav arrows for single-item filters and guards nav Escape", () => {
+  const js = readFileSync(join(ROOT, "js", "script.js"), "utf8");
+  assert.match(js, /activeButtons\.length\s*<=\s*1/, "lightbox should hide arrows when <= 1 item");
+  assert.match(js, /dialog\s*&&\s*dialog\.open/, "nav Escape handler should guard against open dialog");
+});

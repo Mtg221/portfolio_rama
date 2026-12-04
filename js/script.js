@@ -64,6 +64,7 @@
     });
 
     document.addEventListener("keydown", function (event) {
+      if (dialog && dialog.open) return;
       if (event.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
         setNavOpen(false);
         navToggle.focus();
@@ -203,6 +204,9 @@
       lbImg.alt = img.alt;
     }
     lbCaption.textContent = caption ? caption.textContent : img ? img.alt : "";
+    var single = activeButtons.length <= 1;
+    if (lbPrev) lbPrev.hidden = single;
+    if (lbNext) lbNext.hidden = single;
   }
 
   function openLightbox(btn) {
