@@ -42,6 +42,7 @@ html {
   color: var(--brown);
   font-family: var(--font-body);
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -49,7 +50,7 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--brown);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -1441,11 +1442,12 @@ ul, ol {
   .hero-inner,
   .about,
   .parcours-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-visual {
     order: -1;
+    width: 100%;
     max-width: 340px;
     margin-inline: auto;
   }
