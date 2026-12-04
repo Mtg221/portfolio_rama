@@ -3,3 +3,5 @@
 # Source PDFs stay local (the deck is 11 MB); assets/ holds the web copies
 /Portfolio Ramatoulaye Sow .pdf
 /CV_Ramatoulaye_Sow_-_Communication_Digitale.pdf
+.vercel
+.env*
